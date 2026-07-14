@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cakey Bakey — A responsive recipe manager with local storage and an interactive Cupcake Catch mini-game. Built with HTML, CSS, and JavaScript.">
+  <meta name="author" content="Cakey Bakey">
+  <meta name="theme-color" content="#ffe4f0">
+  <meta property="og:title" content="Cakey Bakey — Sweet Recipe Manager">
+  <meta property="og:description" content="Store baking recipes and play Cupcake Catch. A cute, professional portfolio project.">
+  <meta property="og:type" content="website">
+  <title>Cakey Bakey — Recipe Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="logo-wrap" aria-label="Cakey Bakey home">
+      <span class="logo-icon" aria-hidden="true">🧁</span>
+      <div>
+        <h1 class="site-title">Cakey Bakey</h1>
+        <p class="site-tagline">recipe manager &amp; mini-game</p>
+      </div>
+    </a>
+
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#recipes" class="nav-link" data-section="recipes">Recipes</a>
+      <a href="#about" class="nav-link" data-section="about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Azi's recipe book
+        </p>
+        <h2 class="hero-title">Your personal<br><span class="gradient-text">baking recipe hub</span></h2>
+        <p class="hero-sub">a cozy lil corner where i keep every cake, cookie & cupcake recipe i love baked with sprinkles and a whole lot of heart.</p>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-num" id="recipe-count">0</span>
+            <span class="stat-label">Recipes Saved</span>
+          </div>
+          <div class="stat-pill accent">
+            <span class="stat-num" id="hero-best-score">0</span>
+            <span class="stat-label">Best Game Score</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#recipes" class="btn btn-primary">Browse Recipes</a>
+          <button type="button" class="btn btn-secondary" id="hero-play-btn">Play Cupcake Catch</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card card-1">🍰</div>
+        <div class="visual-card card-2">🧁</div>
+        <div class="visual-card card-3">🍪</div>
+      </div>
+    </section>
+
+    <section id="recipes" class="recipes-section">
+      <div class="section-header">
+        <h2 class="section-title">Recipe Collection</h2>
+        <p class="section-desc">Add, search, edit and delete recipes — all saved locally in your browser.</p>
+      </div>
+
+      <div class="recipe-toolbar">
+        <button type="button" class="btn btn-primary" id="add-recipe-btn">
+          <span class="btn-icon" aria-hidden="true">+</span> Add Recipe
+        </button>
+        <div class="search-wrap">
+          <label for="search-input" class="visually-hidden">Search recipes</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" class="search-input" placeholder="Search by name, category or ingredient…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="recipe-grid" id="recipe-grid">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">📖</div>
+          <h3>No recipes yet</h3>
+          <p>Your collection is empty. Click <strong>Add Recipe</strong> to save your first one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="about-card">
+        <h2 class="section-title">About This Project</h2>
+        <p><strong> Welcome to Cakey Bakey —</strong> a little corner of the internet where flour, butter, and creativity come together.Whether you're baking your very first cupcake or perfecting a gooey chocolate brownie, you'll find easy-to-follow recipes made with love. Every recipe is carefully crafted, tested, and written to make baking simple, fun, and delicious.From soft cookies and dreamy cakes to artisan breads and café-style desserts, there's something here for every sweet craving.So preheat your oven, grab your whisk, and let's create something unforgettable one recipe at a time.</p>
+        
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 <strong>Cakey Bakey</strong> · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <button type="button" class="game-fab" id="game-fab" aria-label="Play Cupcake Catch mini game" title="Cupcake Catch">
+    <span class="game-fab-icon" aria-hidden="true">🎮</span>
+  </button>
+
+  <!-- Add / Edit Recipe Modal -->
+  <div class="modal-overlay" id="recipe-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">&times;</button>
+      <h2 class="modal-title" id="modal-title">Add Recipe</h2>
+      <form id="recipe-form">
+        <input type="hidden" id="recipe-id">
+        <div class="form-group">
+          <label for="recipe-name">Recipe Name</label>
+          <input type="text" id="recipe-name" placeholder="e.g. Strawberry Dream Cake" required>
+        </div>
+        <div class="form-group">
+          <label for="recipe-category">Category</label>
+          <select id="recipe-category">
+            <option value="cake">Cake</option>
+            <option value="cookie">Cookie</option>
+            <option value="cupcake">Cupcake</option>
+            <option value="bread">Bread &amp; Pastry</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="recipe-ingredients">Ingredients</label>
+          <textarea id="recipe-ingredients" rows="4" placeholder="One ingredient per line"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="recipe-steps">Steps</label>
+          <textarea id="recipe-steps" rows="5" placeholder="Step-by-step instructions"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="recipe-notes">Notes <span class="optional">(optional)</span></label>
+          <textarea id="recipe-notes" rows="2" placeholder="Tips or variations"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Recipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Recipe Modal -->
+  <div class="modal-overlay" id="view-modal" aria-hidden="true">
+    <div class="modal modal-view" role="dialog" aria-modal="true" aria-labelledby="view-recipe-title">
+      <button type="button" class="modal-close" id="view-close" aria-label="Close dialog">&times;</button>
+      <div id="view-content"></div>
+      <div class="view-actions">
+        <button type="button" class="btn btn-ghost" id="edit-recipe-btn">Edit</button>
+        <button type="button" class="btn btn-danger" id="delete-recipe-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cupcake Catch Game Modal -->
+  <div class="modal-overlay" id="game-modal" aria-hidden="true">
+    <div class="modal modal-game" role="dialog" aria-modal="true" aria-labelledby="game-title">
+      <button type="button" class="modal-close" id="game-close" aria-label="Close game">&times;</button>
+      <h2 class="modal-title game-title" id="game-title">Cupcake Catch <span aria-hidden="true">🧁</span></h2>
+      <p class="game-instructions">move the plate and catch the sweet treats — dodge the burnt cookies!</p>
+
+      <div class="game-hud">
+        <span class="hud-stat">score: <strong id="game-score">0</strong></span>
+        <span class="hud-stat">time: <strong id="game-time">30s</strong></span>
+        <span class="hud-stat">best: <strong id="game-best">0</strong></span>
+      </div>
+
+      <div class="game-area" id="game-area">
+        <canvas id="game-canvas" aria-label="Cupcake Catch game canvas"></canvas>
+        <div class="game-overlay" id="game-overlay">
+          <p id="game-overlay-text">Tap Start to play</p>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <button type="button" class="btn btn-primary" id="game-action-btn">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
